@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Editar Nota</title></head>
+<body>
+    <h2>Editar Nota</h2>
+    <form method="POST">
+        <input type="text" name="titulo" value="{{ nota.titulo }}" required><br><br>
+        <textarea name="contenido" required>{{ nota.contenido }}</textarea><br><br>
+        <button type="submit">Actualizar Nota</button>
+    </form>
+    <a href="/">Cancelar</a>
+</body>
+</html>

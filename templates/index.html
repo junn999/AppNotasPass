@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><title>Mis Notas</title></head>
+<body>
+    <h2>Bienvenido. <a href="/logout">Cerrar sesión</a></h2>
+    
+    <h3>Crear nueva nota</h3>
+    <form action="/create" method="POST">
+        <input type="text" name="titulo" placeholder="Título de la nota" required><br><br>
+        <textarea name="contenido" placeholder="Escribe tu nota aquí..." required></textarea><br><br>
+        <button type="submit">Guardar Nota</button>
+    </form>
+
+    <hr>
+    <h3>Tus Notas Guardadas:</h3>
+    <ul>
+        {% for nota in notas %}
+            <li>
+                <strong>{{ nota.titulo }}</strong><br>
+                {{ nota.contenido }}<br>
+                <a href="/update/{{ nota.id }}">Editar</a> | 
+                <a href="/delete/{{ nota.id }}">Eliminar</a>
+            </li><br>
+        {% else %}
+            <p>No tienes notas todavía.</p>
+        {% endfor %}
+    </ul>
+</body>
+</html>
